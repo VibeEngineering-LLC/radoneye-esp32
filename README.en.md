@@ -41,8 +41,8 @@ simultaneous devices.
 
 | Firmware | Target board | What's inside | When to pick |
 |---|---|---|---|
-| **[`firmware/xiao-esp32-c3/radon_ha_gateway_c3.yaml`](firmware/xiao-esp32-c3/radon_ha_gateway_c3.yaml)** *(current, v2.1-c3, 2026-06-17)* | **Seeed Studio XIAO ESP32-C3** (`board: seeed_xiao_esp32c3`, variant=`esp32c3`, framework=arduino) | BLE client to 1×RadonEye Plus2, Web Server v3 + Basic Auth + sorting_groups (5 groups: Sensors / BLE / Actions / Narodmon / Diag), ESPHome API encryption, WiFi watchdog, Narodmon infrastructure (switch `ALWAYS_OFF`) | Production-ready gateway for **one** RadonEye Plus2, smallest board (~$5), native USB-C |
-| [`firmware/esp32-classic/radon_ha_gateway.yaml`](firmware/esp32-classic/radon_ha_gateway.yaml) *(v2.0, 2026-06-15)* | **ESP32-DevKitC v4** WROOM-32 (`board: esp32dev`, framework=arduino) | Baseline gateway on classic DevKitC, BLE client to 1×RadonEye, Web UI + ESPHome API | If you already own a DevKitC, or prefer micro-USB over USB-C |
+| **[`firmware/xiao-esp32-c3/radon_ha_gateway_c3.yaml`](firmware/xiao-esp32-c3/radon_ha_gateway_c3.yaml)** *(current, **v0.1.1**, 2026-07-07)* | **Seeed Studio XIAO ESP32-C3** (`board: seeed_xiao_esp32c3`, variant=`esp32c3`, framework=arduino) | BLE client to 1×RadonEye Plus2, Web Server v3 + Basic Auth + sorting_groups, runtime MAC via Web UI (no recompilation), ESPHome API encryption, WiFi watchdog, Narodmon infrastructure (switch `ALWAYS_OFF`) | Production-ready gateway for **one** RadonEye Plus2, smallest board (~$5), native USB-C |
+| [`firmware/esp32-classic/radon_ha_gateway.yaml`](firmware/esp32-classic/radon_ha_gateway.yaml) *(v0.1.0, 2026-07-07)* | **ESP32-DevKitC v4** WROOM-32 (`board: esp32dev`, framework=arduino) | Baseline gateway on classic DevKitC, BLE client to 1×RadonEye, captive portal + runtime MAC via Web UI, Web UI + ESPHome API | If you already own a DevKitC, or prefer micro-USB over USB-C |
 
 Both firmwares speak the same RadonEye Plus2 protocol (`Service 00001523-…`).
 A full compatibility matrix of supported / untested / incompatible boards
@@ -65,7 +65,26 @@ is in [`KNOWN_ISSUES.en.md`](KNOWN_ISSUES.en.md) §1.
 Full install guide with troubleshooting is in [`INSTALL.en.md`](INSTALL.en.md).
 Short version:
 
-### 1. Prepare secrets
+### 1. Flash via flasher (recommended)
+
+Download and run **AtomSpectra Flasher** — it automatically pulls the latest `.bin` from
+[GitHub Releases](https://github.com/VibeEngineering-LLC/radoneye-esp32/releases):
+
+1. Open the flasher → select project «radon-gateway».
+2. Click «Flash» — the flasher downloads the current firmware (`v0.1.1` for XIAO C3 / `v0.1.0` for DevKitC) and writes it to the board.
+
+Pre-built `.bin` files are also available directly:
+[github.com/VibeEngineering-LLC/radoneye-esp32/releases](https://github.com/VibeEngineering-LLC/radoneye-esp32/releases)
+
+### 1a. Alternative — manually via esptool (without flasher)
+
+```bash
+# Download firmware.factory.bin from the latest release, then:
+esptool.py --chip esp32 write_flash 0x0 firmware.factory.bin
+# (for XIAO C3: --chip esp32c3)
+```
+
+### 1b. Alternative — compile from YAML (for developers)
 
 ```powershell
 git clone https://github.com/VibeEngineering-LLC/radoneye-esp32.git
@@ -80,13 +99,10 @@ Open `secrets.yaml` and fill in:
 - `ota_password` — a long password for OTA (also used as the Web UI Basic Auth password; username = `radon` inline in the YAML).
 - `radon1_mac` — **can stay as the `AA:BB:CC:DD:EE:FF` placeholder**, you set the real MAC via Web UI after the first flash.
 
-### 2. Compile and flash
-
 ```powershell
-# Adjust the path to esphome.exe (typical Windows location):
 $esp = "$env:LOCALAPPDATA\Programs\Python\Python312\Scripts\esphome.exe"
 $env:PYTHONIOENCODING = "utf-8"; $env:PYTHONUTF8 = "1"
-cd claude-skills\radoneye-esp32\firmware\
+cd radoneye-esp32\firmware\
 & $esp compile xiao-esp32-c3/radon_ha_gateway_c3.yaml
 & $esp upload  xiao-esp32-c3/radon_ha_gateway_c3.yaml --device COM<N>
 ```
@@ -96,14 +112,14 @@ Find the COM port:
 Get-CimInstance Win32_PnPEntity | Where-Object { $_.Name -match 'CH340|CP210|FTDI|USB Serial' }
 ```
 
-### 3. First boot → captive portal → WiFi
+### 2. First boot → captive portal → WiFi
 
 If WiFi isn't configured, the ESP brings up an AP **«radon-gw Fallback»**
 with the password from `ap_password`. From a phone, connect to that AP →
 open `http://192.168.4.1/` → pick your home network → enter password →
 **Save**. The ESP reboots and joins your WiFi.
 
-### 4. Web UI and MAC binding
+### 3. Web UI and MAC binding
 
 On your home network: `http://radon-gw.local/` (login `radon`,
 password = `ota_password` from `secrets.yaml`).
@@ -116,7 +132,7 @@ In the Web UI:
 - After reboot, the **«Sensors»** group should populate with
   radon/temperature/Peak/Count.
 
-### 5. Connect to Home Assistant
+### 4. Connect to Home Assistant
 
 In HA → Settings → Devices & Services → **Add Integration** → ESPHome →
 host `radon-gw.local` (or IP), encryption key — the same one from

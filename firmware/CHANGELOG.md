@@ -18,6 +18,31 @@
 
 ---
 
+## v0.1.1 — 2026-07-07 (XIAO ESP32-C3, runtime MAC через Web UI)
+
+### Added
+- `on_boot` + text entity `mac_radon` + кнопка «Применить MAC и перезагрузить» — MAC прибора задаётся через Web UI после прошивки, без перекомпиляции
+- Сортировочная группа «Поиск BLE / MAC» (`sg_ble_mac`) в Web UI: сканирование, поле ввода MAC, кнопка применить
+
+### Changed
+- Публичный `.bin` не требует перекомпиляции для конкретного устройства — все персональные параметры задаются через Web UI
+
+**Файл:** `firmware/xiao-esp32-c3/radon_ha_gateway_c3.yaml`
+
+---
+
+## v0.1.0 — 2026-07-07 (ESP32-DevKitC, первый публичный релиз)
+
+### Added
+- Первый публичный релиз прошивки для ESP32-DevKitC
+- Captive portal WiFi onboarding — при первом старте без WiFi-конфига ESP поднимает AP «radon-gw Fallback»
+- Runtime MAC через Web UI: `set_address` из NVS, не требует перекомпиляции
+- Антиутечка: публичный `.bin` собирается с placeholder MACs (`AA:BB:CC:DD:EE:FF`), реальный MAC вводится через Web UI
+
+**Файл:** `firmware/esp32-classic/radon_ha_gateway.yaml`
+
+---
+
 ## [unreleased] (2026-06-21)
 
 ### Changed

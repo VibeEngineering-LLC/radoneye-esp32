@@ -38,8 +38,8 @@ RadonEye Plus2 ─BLE Notify─► ESP32 ─Web UI v3─► браузер
 
 | Прошивка | Целевая плата | Что внутри | Когда выбирать |
 |---|---|---|---|
-| **[`firmware/xiao-esp32-c3/radon_ha_gateway_c3.yaml`](firmware/xiao-esp32-c3/radon_ha_gateway_c3.yaml)** *(актуальная, v2.1-c3, 2026-06-17)* | **Seeed Studio XIAO ESP32-C3** (`board: seeed_xiao_esp32c3`, variant=`esp32c3`, framework=arduino) | BLE-клиент к 1×RadonEye Plus2, Web Server v3 + Basic Auth + sorting_groups (5 групп: Sensors / BLE / Actions / Народмон / Diag), ESPHome API encryption, watchdog WiFi, Народмон-инфраструктура (switch `ALWAYS_OFF`) | Готовый production-шлюз для **одного** RadonEye Plus2, минимальная плата (~$5), USB-C нативный |
-| [`firmware/esp32-classic/radon_ha_gateway.yaml`](firmware/esp32-classic/radon_ha_gateway.yaml) *(v2.0, 2026-06-15)* | **ESP32-DevKitC v4** WROOM-32 (`board: esp32dev`, framework=arduino) | Базовый шлюз под классическую DevKitC, BLE-клиент к 1×RadonEye, Web UI + ESPHome API | Когда плата DevKitC уже куплена, либо нужен micro-USB вместо USB-C |
+| **[`firmware/xiao-esp32-c3/radon_ha_gateway_c3.yaml`](firmware/xiao-esp32-c3/radon_ha_gateway_c3.yaml)** *(актуальная, **v0.1.1**, 2026-07-07)* | **Seeed Studio XIAO ESP32-C3** (`board: seeed_xiao_esp32c3`, variant=`esp32c3`, framework=arduino) | BLE-клиент к 1×RadonEye Plus2, Web Server v3 + Basic Auth + sorting_groups, runtime MAC через Web UI (без перекомпиляции), ESPHome API encryption, watchdog WiFi, Народмон-инфраструктура (switch `ALWAYS_OFF`) | Готовый production-шлюз для **одного** RadonEye Plus2, минимальная плата (~$5), USB-C нативный |
+| [`firmware/esp32-classic/radon_ha_gateway.yaml`](firmware/esp32-classic/radon_ha_gateway.yaml) *(v0.1.0, 2026-07-07)* | **ESP32-DevKitC v4** WROOM-32 (`board: esp32dev`, framework=arduino) | Базовый шлюз под классическую DevKitC, BLE-клиент к 1×RadonEye, captive portal + runtime MAC через Web UI, Web UI + ESPHome API | Когда плата DevKitC уже куплена, либо нужен micro-USB вместо USB-C |
 
 Обе прошивки слушают тот же протокол RadonEye Plus2 (`Service 00001523-…`).
 Полная матрица совместимости поддерживаемых / непроверенных / несовместимых плат —
@@ -61,7 +61,26 @@ RadonEye Plus2 ─BLE Notify─► ESP32 ─Web UI v3─► браузер
 Полный гид по установке с troubleshooting — в [`INSTALL.md`](INSTALL.md).
 Краткая версия:
 
-### 1. Подготовить secrets
+### 1. Прошить через flasher (рекомендуется)
+
+Скачать и запустить **AtomSpectra Flasher** — он автоматически тянет актуальный `.bin` с
+[GitHub Releases](https://github.com/VibeEngineering-LLC/radoneye-esp32/releases):
+
+1. Открыть flasher → выбрать проект «radon-gateway».
+2. Нажать «Прошить» — flasher скачает актуальную прошивку (`v0.1.1` для XIAO C3 / `v0.1.0` для DevKitC) и запишет на плату.
+
+Актуальные `.bin` также доступны напрямую:
+[github.com/VibeEngineering-LLC/radoneye-esp32/releases](https://github.com/VibeEngineering-LLC/radoneye-esp32/releases)
+
+### 1a. Альтернатива — вручную через esptool (без flasher)
+
+```powershell
+# Скачать firmware.factory.bin с последнего релиза, затем:
+esptool.py --chip esp32 write_flash 0x0 firmware.factory.bin
+# (для XIAO C3: --chip esp32c3)
+```
+
+### 1b. Альтернатива — скомпилировать из YAML (для разработчиков)
 
 ```powershell
 git clone https://github.com/VibeEngineering-LLC/radoneye-esp32.git
@@ -76,13 +95,10 @@ Copy-Item secrets.example.yaml secrets.yaml
 - `ota_password` — длинный пароль для OTA (используется и как Web UI Basic Auth password; username = `radon` inline в YAML).
 - `radon1_mac` — **можно оставить заглушкой `AA:BB:CC:DD:EE:FF`**, MAC прибора задаётся через Web UI после первой загрузки.
 
-### 2. Скомпилировать и прошить
-
 ```powershell
-# Подставь свой путь к esphome.exe (типовое расположение в Windows):
 $esp = "$env:LOCALAPPDATA\Programs\Python\Python312\Scripts\esphome.exe"
 $env:PYTHONIOENCODING = "utf-8"; $env:PYTHONUTF8 = "1"
-cd claude-skills\radoneye-esp32\firmware\
+cd radoneye-esp32\firmware\
 & $esp compile xiao-esp32-c3/radon_ha_gateway_c3.yaml
 & $esp upload  xiao-esp32-c3/radon_ha_gateway_c3.yaml --device COM<N>
 ```
@@ -92,13 +108,13 @@ cd claude-skills\radoneye-esp32\firmware\
 Get-CimInstance Win32_PnPEntity | Where-Object { $_.Name -match 'CH340|CP210|FTDI|USB Serial' }
 ```
 
-### 3. Первый запуск → captive portal → WiFi
+### 2. Первый запуск → captive portal → WiFi
 
 Если WiFi не настроен — ESP поднимает AP **«radon-gw Fallback»** с паролем из
 `ap_password`. С телефона подключиться к этому AP → открыть `http://192.168.4.1/` →
 выбрать домашнюю сеть → ввести пароль → **Save**. ESP перезагрузится и подключится.
 
-### 4. Web UI и MAC-привязка
+### 3. Web UI и MAC-привязка
 
 В обычной сети: `http://radon-gw.local/` (логин `radon`, пароль = `ota_password` из `secrets.yaml`).
 
@@ -108,7 +124,7 @@ Get-CimInstance Win32_PnPEntity | Where-Object { $_.Name -match 'CH340|CP210|FTD
 - Вставить в **«MAC Radon 1»** → нажать «Применить MAC и перезагрузить».
 - После рестарта в группе **«Sensors»** должны побежать радон/температура/Peak/Count.
 
-### 5. Подключение к Home Assistant
+### 4. Подключение к Home Assistant
 
 В HA → Settings → Devices & Services → **Add Integration** → ESPHome →
 host `radon-gw.local` (или IP), encryption key — тот, что в `secrets.yaml`.

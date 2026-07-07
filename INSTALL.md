@@ -36,6 +36,30 @@ toolchain ESPHome при первой компиляции и первой OTA).
 
 ---
 
+## 0a. Прошить через flasher (рекомендуется — без установки ESPHome)
+
+Если вы просто хотите прошить готовую прошивку, установка ESPHome и Python **не нужна**:
+
+1. Скачать и запустить **AtomSpectra Flasher**.
+2. Выбрать проект «radon-gateway».
+3. Нажать «Прошить» — flasher автоматически скачает актуальный `.bin` с
+   [GitHub Releases](https://github.com/VibeEngineering-LLC/radoneye-esp32/releases)
+   и запишет на плату.
+
+После прошивки переходить к [шагу 7 (Первый запуск → captive portal)](#7-первый-запуск--captive-portal--wifi).
+
+Если flasher недоступен — можно прошить вручную:
+
+```bash
+# Скачать firmware.factory.bin с последнего релиза, затем:
+esptool.py --chip esp32 write_flash 0x0 firmware.factory.bin
+# (для XIAO C3: --chip esp32c3)
+```
+
+Шаги 1–6 ниже — для тех, кто хочет собирать прошивку из исходников (YAML).
+
+---
+
 ## 1. Установить ESPHome (Python 3.10+)
 
 ESPHome — Python-пакет. Под Windows проще всего через системный Python от

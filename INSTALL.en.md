@@ -36,6 +36,30 @@ Any of the platforms below:
 
 ---
 
+## 0a. Flash via flasher (recommended — no ESPHome install needed)
+
+If you just want to flash the ready-made firmware, you do **not** need to install ESPHome or Python:
+
+1. Download and run **AtomSpectra Flasher**.
+2. Select project «radon-gateway».
+3. Click «Flash» — the flasher automatically downloads the latest `.bin` from
+   [GitHub Releases](https://github.com/VibeEngineering-LLC/radoneye-esp32/releases)
+   and writes it to the board.
+
+After flashing, jump to [step 7 (First boot → captive portal)](#7-first-boot--captive-portal--wifi).
+
+If the flasher is not available, you can flash manually:
+
+```bash
+# Download firmware.factory.bin from the latest release, then:
+esptool.py --chip esp32 write_flash 0x0 firmware.factory.bin
+# (for XIAO C3: --chip esp32c3)
+```
+
+Steps 1–6 below are for those who want to build firmware from source (YAML).
+
+---
+
 ## 1. Install ESPHome (Python 3.10+)
 
 ESPHome is a Python package. On Windows, the simplest path is the system

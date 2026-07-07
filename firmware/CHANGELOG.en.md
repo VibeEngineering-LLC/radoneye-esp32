@@ -18,6 +18,31 @@ All versions validated on RadonEye Plus2 (RD200PLUS).
 
 ---
 
+## v0.1.1 — 2026-07-07 (XIAO ESP32-C3, runtime MAC via Web UI)
+
+### Added
+- `on_boot` + text entity `mac_radon` + «Apply MAC and reboot» button — device MAC is set via Web UI after flashing, no recompilation needed
+- BLE scan / MAC group (`sg_ble_mac`) in Web UI: scan, MAC input field, apply button
+
+### Changed
+- The public `.bin` no longer requires recompilation per device — all personal parameters are set through the Web UI
+
+**File:** `firmware/xiao-esp32-c3/radon_ha_gateway_c3.yaml`
+
+---
+
+## v0.1.0 — 2026-07-07 (ESP32-DevKitC, first public release)
+
+### Added
+- First public firmware release for ESP32-DevKitC
+- Captive portal WiFi onboarding — on first boot without WiFi config, the ESP brings up the «radon-gw Fallback» AP
+- Runtime MAC via Web UI: `set_address` from NVS, no recompilation required
+- Anti-leak: the public `.bin` is built with placeholder MACs (`AA:BB:CC:DD:EE:FF`); the real MAC is entered via Web UI
+
+**File:** `firmware/esp32-classic/radon_ha_gateway.yaml`
+
+---
+
 ## [unreleased] (2026-06-21)
 
 ### Changed
