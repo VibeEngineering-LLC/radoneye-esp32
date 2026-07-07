@@ -42,6 +42,27 @@ esphome:
   friendly_name: ${device_friendly}
   min_version: 2025.8.0
   build_path: D:/esp32_radon_build/radon-gw-c3
+  on_boot:
+    priority: -300
+    then:
+      - lambda: |-
+          auto parse_mac = [](const std::string &s) -> uint64_t {
+            if (s.length() != 17) return 0;
+            uint64_t m = 0;
+            for (int i = 0; i < 6; i++) {
+              char h[3] = { s[i*3], s[i*3+1], 0 };
+              char *end = nullptr;
+              long v = strtol(h, &end, 16);
+              if (end == h || v < 0 || v > 255) return 0;
+              m = (m << 8) | (uint8_t)v;
+            }
+            return m;
+          };
+          uint64_t m = parse_mac(id(mac_radon).state);
+          if (m) {
+            id(ble_radon).set_address(m);
+            ESP_LOGI("boot", "RadonEye MAC from NVS: %s", id(mac_radon).state.c_str());
+          }
 
 esp32:
   board: seeed_xiao_esp32c3
@@ -95,6 +116,9 @@ web_server:
     - id: sg_actions
       name: "Действия"
       sorting_weight: 30
+    - id: sg_mac
+      name: "Поиск BLE / MAC"
+      sorting_weight: 25
     - id: sg_narodmon
       name: "Народмон (выгрузка)"
       sorting_weight: 35
@@ -487,6 +511,17 @@ button:
   # ── Народмон: ручной триггер ──
   # HARD: switch narodmon_enabled управляет авто-отправкой по interval. Эта
   # кнопка — ручной override (запускает send_narodmon независимо от switch).
+  - platform: template
+    name: "Применить MAC и перезагрузить"
+    id: btn_apply_mac
+    icon: "mdi:bluetooth-connect"
+    on_press:
+      - lambda: "ESP_LOGI(\"mac\", \"Applying: %s\", id(mac_radon).state.c_str());"
+      - delay: 1s
+      - lambda: "App.safe_reboot();"
+    web_server:
+      sorting_group_id: sg_mac
+
   # Не нажимать в production без явной причины.
   - platform: template
     name: "Отправить на Народмон сейчас"
@@ -531,6 +566,19 @@ select:
       sorting_weight: 220
 
 text:
+  # MAC RadonEye — задаётся через Web UI; применяется к BLE-клиенту при reboot
+  - platform: template
+    name: "MAC RadonEye (AA:BB:CC:DD:EE:FF)"
+    id: mac_radon
+    optimistic: true
+    restore_value: true
+    initial_value: ""
+    mode: text
+    max_length: 17
+    icon: "mdi:bluetooth"
+    web_server:
+      sorting_group_id: sg_mac
+
   - platform: template
     name: "Имя метрики: радон"
     id: nm_radon
