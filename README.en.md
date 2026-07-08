@@ -33,6 +33,26 @@ Skill documentation:
 
 ---
 
+## ⚠ Before you start
+
+The gateway connects to the RadonEye Plus2 over Bluetooth Low Energy. In normal
+operation the firmware only sends the instrument commands from a verified opcode
+whitelist (status/history queries) and is safe. **Do not send the instrument arbitrary
+BLE commands with third-party tools:** opcodes outside the whitelist (the `0xA0..0xCF`
+range) can put the instrument into DFU (firmware update) mode — recovery requires
+removing the instrument's batteries for ~30 s. Flashing/OTA applies to the ESP32 board;
+an interrupted flash may require re-flashing the board over USB.
+
+## Disclaimer
+
+The firmware is provided "as is", without any warranty. The author is not liable for
+any direct or indirect damage: the instrument entering DFU mode due to third-party
+commands, data loss, the instrument or board becoming inoperable, or any other
+consequences of use. By using the firmware you accept these terms and act at your own
+risk.
+
+---
+
 ## Which firmware for which board
 
 The skill ships **two firmwares** on a single codebase, one subfolder
