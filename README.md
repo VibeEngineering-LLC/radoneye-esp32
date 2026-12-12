@@ -1,10 +1,10 @@
 # RadonEye Plus2 → ESP32 → Home Assistant / Web UI
 
-> **Unofficial project.** Not affiliated with, endorsed, sponsored or approved by FTLab or Ecosense.
-> RadonEye is a designation of its owner; used here only to identify compatibility.
+> **Unofficial project.** Not affiliated with, endorsed, sponsored or approved by FTLAB Co., Ltd. (Republic of Korea) or Ecosense, Inc.
+> RadonEye is a designation of its owner, used here only to identify compatibility.
 >
-> **Неофициальный проект.** Не связан с компаниями FTLab и Ecosense и не одобрен, не спонсирован ими.
-> RadonEye — обозначение его владельца; используется только для указания совместимости.
+> **Неофициальный проект.** Не связан с компаниями FTLAB Co., Ltd. (Республика Корея) и Ecosense, Inc. и не одобрен, не спонсирован ими.
+> RadonEye — обозначение его правообладателя; используется только для указания совместимости.
 
 > 🇬🇧 English version: [README.en.md](README.en.md)
 
