@@ -142,4 +142,3 @@ COM определять live (`Get-CimInstance Win32_PnPEntity | Where Name -ma
 | [`references/patterns.md`](references/patterns.md) | ESPHome-паттерн RSSI-график |
 | [`references/test-plan-full-cycle.md`](references/test-plan-full-cycle.md) | Тест-план полного цикла после прошивки |
 | [`references/known-bugs.md`](references/known-bugs.md) | Known issues + Bugs/quirks (полные тела) |
-| [`references/history.md`](references/history.md) | Статус 2026-06-11 + следующий шаг + AtomFast 4-я сущность |

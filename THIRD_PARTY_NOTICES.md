@@ -3,8 +3,8 @@
 Условия ниже относятся к сторонним частям бинарных прошивок из релизов `v0.1.0` и `v0.1.1`. Собственный код проекта — по `LICENSE`.
 The terms below apply to third-party parts of the binary firmware in releases `v0.1.0` and `v0.1.1`. The project's own code is covered by `LICENSE`.
 
-Состав прошивок не сверялся по map-файлам; версии компонентов в текстах релизов не записаны.
-The firmware composition has not been checked against link maps; component versions are not recorded in the release notes.
+Состав прошивок не сверялся по map-файлам; из версий компонентов в текстах релизов названа только ESPHome 2026.5.3 (релиз `v0.1.0`).
+The firmware composition has not been checked against link maps; the only component version recorded in the release notes is ESPHome 2026.5.3 (release `v0.1.0`).
 
 ## Прошивки ESPHome / ESPHome firmware
 
