@@ -2,7 +2,7 @@
 
 > 🇷🇺 Русская версия: [INSTALL.md](INSTALL.md)
 
-Build and install from scratch. Written for a customer who has never
+Build and install from scratch. Written for readers who have never
 worked with ESPHome before.
 
 Time budget: **~20–30 minutes** (most of it spent waiting for the
@@ -506,8 +506,8 @@ OTA endpoint uses the same `ota_password`. After replacing
 - Reflash over USB (physical connection, `--device COM<N>`) at least once with the new password — after that, OTA with the new password works.
 - OR flash via the old OTA password (if you still remember it), then reboot — the new password takes effect.
 
-⚠ The project's CLAUDE.md has a HARD rule: «Web auth must not change
-between steps on the same IP» — otherwise the browser caches the old
+⚠ Do not change the web password between flashes of one board,
+otherwise the browser caches the old
 auth and after OTA gets a 401 with no prompt. This applies because Web
 auth password = ota_password in the current YAMLs.
 

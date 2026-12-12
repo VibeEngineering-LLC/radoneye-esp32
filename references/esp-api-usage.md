@@ -1,9 +1,8 @@
 # radoneye-esp32 — REST API для удалённого реверса (esp_api.py)
 
-Извлечено из `SKILL.md` при lean-рефакторе #CTX-4 (2026-07-11), провенанс verbatim.
 
 `scripts\esp_api.py` (внутри проекта-потребителя) — Python обёртка REST API ESPHome
-web_server v3. Используется Claude'ом из Bash для дистанционного управления и реверса
+web_server v3. Используется для дистанционного управления и реверса
 BLE-протокола без USB и nRF Connect.
 
 ```bash

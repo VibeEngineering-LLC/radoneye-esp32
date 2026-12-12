@@ -89,7 +89,7 @@ v0.9.0-c3).
 **Seeed Studio XIAO ESP32-C3** (`board: seeed_xiao_esp32c3`, variant
 `esp32c3`, framework `arduino`). База: `radon_ha_gateway.yaml` v2.0
 (ESP32-DevKitC v4). Народмон-инфраструктура добавлена в Web UI, но **по
-умолчанию ВЫКЛЮЧЕНА** (HARD-правило `restore_mode: ALWAYS_OFF`).
+умолчанию ВЫКЛЮЧЕНА** (`restore_mode: ALWAYS_OFF`).
 
 **Почему C3-ветка:**
 - XIAO ESP32-C3 — самая компактная (~22×18 мм) ESP-плата с BLE+WiFi, USB-C, ~$5.
@@ -100,7 +100,7 @@ v0.9.0-c3).
 
 1. **Плата**: `esp32: variant: esp32c3, board: seeed_xiao_esp32c3`.
 2. **Framework**: `arduino` (то же, что v2.0; на C3 esp-idf требует MSYS2 — отложено).
-3. **Build path**: отдельный `D:/esp32_radon_build/radon-gw-c3` (чтобы не пересекался с buildом DevKitC).
+3. **Build path**: отдельный каталог сборки (чтобы не пересекался с buildом DevKitC).
 4. **`device_name`**: `radon-gw` (вместо `radon-ha-gateway` у v2.0) — короче и не путается с другими шлюзами.
 5. **Web Server v3 + sorting_groups (5 групп)**:
    - `sg_sensors` — Радон / Peak / Count / средние час/день / температура
@@ -117,7 +117,7 @@ v0.9.0-c3).
    - `interval: 600s` — авто-отправка ТОЛЬКО при `narodmon_enabled.state == true`
    - `http_request: verify_ssl: false, timeout: 5s`
    - `time:` SNTP — был ранее, нужен для HTTPS handshake
-7. **`web_server.log: true`** — HARD-исключение для C3 (см. INC-RADON-JSON111 в [KNOWN_ISSUES.md](../KNOWN_ISSUES.md)). Если пойдут ребуты / `json:111` / OOM — поменять на `false` без переспроса.
+7. **`web_server.log: true`** — исключение для C3 (см. INC-RADON-JSON111 в [KNOWN_ISSUES.md](../KNOWN_ISSUES.md)). Если пойдут ребуты / `json:111` / OOM — поменять на `false` без переспроса.
 8. **`web_server.auth`**: username `radon` (inline), password = `!secret ota_password`. Basic Auth обязателен (INC-PLUS2 INC-10 mitigation — режет фантомные SSE keepalive на 401).
 9. **WiFi-watchdog 180s** — `wifi::global_wifi_component->is_connected()` ложно >180 с → `App.safe_reboot()`.
 10. **`api.reboot_timeout: 0s`** — плата не ребутится при потере HA-связи (BLE-сбор работает автономно).

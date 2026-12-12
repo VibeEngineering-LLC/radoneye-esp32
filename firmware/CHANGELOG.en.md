@@ -100,7 +100,7 @@ firmware versions. This is a structural change — paths in
 
 1. **Board**: `esp32: variant: esp32c3, board: seeed_xiao_esp32c3`.
 2. **Framework**: `arduino` (same as v2.0; on C3 esp-idf requires MSYS2 — postponed).
-3. **Build path**: separate `D:/esp32_radon_build/radon-gw-c3` (to avoid crossing with the DevKitC build).
+3. **Build path**: a separate build directory (to avoid crossing with the DevKitC build).
 4. **`device_name`**: `radon-gw` (instead of v2.0's `radon-ha-gateway`) — shorter, doesn't clash with other gateways.
 5. **Web Server v3 + sorting_groups (5 groups)**:
    - `sg_sensors` — Radon / Peak / Count / hour/day averages / temperature
@@ -117,7 +117,7 @@ firmware versions. This is a structural change — paths in
    - `interval: 600s` — auto-send ONLY when `narodmon_enabled.state == true`
    - `http_request: verify_ssl: false, timeout: 5s`
    - `time:` SNTP — was already present, needed for HTTPS handshake
-7. **`web_server.log: true`** — HARD exception for C3 (see INC-RADON-JSON111 in [KNOWN_ISSUES.en.md](../KNOWN_ISSUES.en.md)). If reboots / `json:111` / OOM appear — switch to `false` without asking again.
+7. **`web_server.log: true`** — exception for C3 (see INC-RADON-JSON111 in [KNOWN_ISSUES.en.md](../KNOWN_ISSUES.en.md)). If reboots / `json:111` / OOM appear — switch to `false` without asking again.
 8. **`web_server.auth`**: username `radon` (inline), password = `!secret ota_password`. Basic Auth is mandatory (INC-PLUS2 INC-10 mitigation — cuts phantom SSE keepalives on 401).
 9. **Wi-Fi watchdog 180s** — `wifi::global_wifi_component->is_connected()` false for >180 s → `App.safe_reboot()`.
 10. **`api.reboot_timeout: 0s`** — board does NOT reboot on HA-API loss (BLE polling keeps running standalone).

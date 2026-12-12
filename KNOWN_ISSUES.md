@@ -3,7 +3,7 @@
 > 🇬🇧 English version: [KNOWN_ISSUES.en.md](KNOWN_ISSUES.en.md)
 
 Краткий справочник: какие платы реально проверены на RadonEye Plus2-шлюзе,
-какие проблемы клиенты ловят чаще всего, и что с этим делать. Полная
+какие проблемы встречаются чаще всего, и что с этим делать. Полная
 техническая база знаний по BLE-протоколу — в [README.md](README.md) и
 [references/plus2_protocol.md](references/plus2_protocol.md).
 
@@ -190,7 +190,7 @@ C3 с 400 KB SRAM (без PSRAM) при F5-шторме браузера + WiFi-
 
 **Решение в текущей прошивке (`xiao-esp32-c3/radon_ha_gateway_c3.yaml`).**
 
-Оператор 2026-06-17 явно разрешил `log: true` как исключение для удобства
+`log: true` оставлен как исключение для удобства
 отладки. В YAML стоит комментарий:
 
 ```yaml
@@ -267,8 +267,7 @@ OFF». Если в NVS было `ON` (пользователь когда-то �
 ```
 
 ⚠ **Никогда** не менять на `RESTORE_DEFAULT_OFF`, `RESTORE_INVERTED_DEFAULT_OFF`
-или `ALWAYS_ON`. Подробности — в `CLAUDE.md` проекта ESP32, секция «Switch
-«Выгружать на Народмон» — restore_mode: ALWAYS_OFF».
+или `ALWAYS_ON`.
 
 ---
 

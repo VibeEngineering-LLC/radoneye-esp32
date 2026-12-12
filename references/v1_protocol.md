@@ -98,51 +98,27 @@ client.disconnect() висеть — bleak в Windows иногда оставл�
 Источник: [`romkey/esp32-arduino-ble-radoneye-rd200`](https://github.com/romkey/esp32-arduino-ble-radoneye-rd200)
 (`src/radon_eye.h`, `examples/simple/simple.ino`). Arduino-библиотека для
 ESP32, читает **RD200 (классический V1)** по BLE. Происхождение кода:
-авторы «wettermann» (Home Assistant форумы) + spikeygg (GitHub), maintainer
-romkey. Лицензия — public domain (явного copyright-нотиса нет).
+авторы «wettermann» (форум Home Assistant) и spikeygg (GitHub), сопровождает
+romkey. Файла LICENSE нет; по README в общественное достояние переданы только
+изменения romkey, у исходного кода уведомления о правах нет. Код этой
+библиотеки здесь не воспроизводится.
 **Дисклеймер автора (цитата ≤15 слов)**: *"the interface to the RD200 is not
 documented or guaranteed to work"* — интерфейс недокументирован, может
 поменяться без предупреждения.
 
 **Ценность для скилла**: это **второй независимый источник** (помимо
-`sormy/radoneye`), который verbatim воспроизводит наш V1-протокол service 1523.
+`sormy/radoneye`), в котором используется тот же V1-протокол сервиса 1523.
 Полностью совпадает с нашими UUID, опкодом 0x50 и offset'ами в
 `scripts/radon_snapshot.py` → подтверждает корректность нашего декодера на
 независимой кодовой базе.
 
-### UUID (verbatim из `src/radon_eye.h`)
+### Что подтверждается (пересказ `src/radon_eye.h`)
 
-```cpp
-static BLEUUID serviceUUID("00001523-1212-efde-1523-785feabcd123");
-static BLEUUID charUUID  ("00001525-1212-efde-1523-785feabcd123"); // notify
-static BLEUUID char24UUID("00001524-1212-efde-1523-785feabcd123"); // command/write
-```
+- сервис `1523`, уведомления с `1525`, запись команды в `1524`;
+- запрос текущих значений — один байт `0x50`; `0x51` эта библиотека не использует;
+- соединение держится постоянно (single-central);
+- в ответе байты 2-5, 6-9, 10-13 — float32 LE; байты 14-15 и 16-17 — uint16 LE.
 
-Совпадает с нашей GATT-таблицей: 1523 service, 1524 write, 1525 notify.
-
-### Команда (verbatim)
-
-```cpp
-p2RemoteCharacteristic->writeValue(0x50);   // запись 1 байта 0x50 в char 1524
-```
-
-Подтверждает: **0x50 — безопасный опкод запроса текущих значений** (он в нашем
-whitelist). romkey-библиотека использует ТОЛЬКО 0x50 (0x51 не трогает) и держит
-постоянное соединение, «чтобы родное приложение не блокировалось» — это та же
-single-central модель, что и у нас.
-
-### Разбор notify-frame (verbatim, union-парсинг через `value[]`)
-
-```cpp
-union { char c[4]; uint32_t b; float f; } radonval;
-union { char c[2]; uint16_t b; }          pulsval;
-
-radonval.c[0..3] = value[2..5];   _radon_now   = radonval.f;  // float LE
-radonval.c[0..3] = value[6..9];   _radon_day   = radonval.f;  // float LE
-radonval.c[0..3] = value[10..13]; _radon_month = radonval.f;  // float LE
-pulsval.c[0..1]  = value[14..15]; _pulse       = pulsval.b;   // uint16 LE
-pulsval.c[0..1]  = value[16..17]; _pulse10     = pulsval.b;   // uint16 LE
-```
 
 **Сверка offset-в-offset с нашим `decode_0x50`** (полное совпадение):
 

@@ -6,6 +6,8 @@
 > **Неофициальный проект.** Не связан с компаниями FTLAB Co., Ltd. (Республика Корея) и Ecosense, Inc. и не одобрен, не спонсирован ими.
 > RadonEye — обозначение его правообладателя; используется только для указания совместимости.
 
+> **Not a measuring instrument.** This software and devices built with it are not a verified (legally calibrated) measuring instrument. Readings are for information only and are not grounds for official compliance conclusions.
+
 > 🇷🇺 Русская версия: [README.md](README.md)
 
 ![Two RadonEye Plus2 detectors next to an ESP32 gateway with a U.FL/IPEX antenna](images/radoneye-plus2-pair-with-gateway.jpg)

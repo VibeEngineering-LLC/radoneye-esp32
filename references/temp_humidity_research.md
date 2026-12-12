@@ -29,7 +29,6 @@ Temp/hum на Plus2 публикуются в том же кадре 0x51 в б�
 
 ## Что проверено (исчерпывающий обзор, 2026-06-07)
 
-Sub-agent research (`aa238afe4d3e58d1f`, 489 s, 41 tool uses):
 
 | Источник | Что искали | Результат |
 |---|---|---|
@@ -37,7 +36,7 @@ Sub-agent research (`aa238afe4d3e58d1f`, 489 s, 41 tool uses):
 | jdeath/rd200v2 | parser.py, SensorEntityDescription | UI-поля temperature/humidity/pressure ЕСТЬ в коде, но parser их НИКОГДА не заполняет — мёртвые placeholder'ы |
 | lopsided98/radoneye-ble | весь код | нет temp/hum референсов |
 | mangelajo/radoneye | весь код | нет |
-| AntoineLah/RadonEye_Aranet | весь код | **единственный кандидат** — претендует читать temp/hum из `0x51` байтов [12], [13]. **Проверка против sormy fixture**: эти байты — float32 peak_radon. На fixture `50 b1 0c 40` → 2.198 pCi/L peak. AntoineLah даёт humidity=80, temperature=177.5°C. Мусор. Автор не валидировал. |
+| AntoineLah/RadonEye_Aranet | весь код | **единственный кандидат** — претендует читать temp/hum из `0x51` байтов [12], [13]. **Проверка против sormy fixture**: эти байты — float32 peak_radon. На fixture `50 b1 0c 40` → 2.198 pCi/L peak. AntoineLah даёт humidity=80, temperature=177.5°C. Значения физически неправдоподобны; разбор этих байтов не подтверждён. |
 | aaronjauf/radoneye-v3 | V3 firmware | другая структура, неприменимо |
 | sormy-reader | весь код | нет |
 | HA core (полным клоном) | компонент radoneye_ble | компонент отсутствует |
@@ -60,20 +59,6 @@ byte-позиция** во frame `0x51 12 01 00 21 00 00 00 b1 08 08 00 a5 18 1a
 
 Гипотезы про fixed-point /16, half-degree, signed offset — тоже не сходятся.
 Вывод: temp/hum **не в frame `0x51`**.
-
-## Anti-hallucination case study (учебный)
-
-В этой же сессии:
-1. Ollama (qwen3-coder:30b) на вопрос «sormy документирует humidity?» —
-   ответил «да, byte 12 of 0x51».
-2. Sub-agent перед использованием прогнал точечный `grep -c humidity`
-   против `KNOWLEDGE_V1.md` → 0 hits, опровергнуто.
-3. AntoineLah'овский код, который мог бы «подтвердить» это, на проверку
-   против sormy fixture дал мусор → отклонён.
-
-Это иллюстрирует **правило verify-by-fact**: Ollama-claim и одиночное
-open-source совпадение — это сырьё, не истина. Валидируй точечным grep
-против первичного источника.
 
 ## Как получить опкод правильно — Android HCI snoop
 

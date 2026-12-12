@@ -6,6 +6,10 @@
 > **Неофициальный проект.** Не связан с компаниями FTLAB Co., Ltd. (Республика Корея) и Ecosense, Inc. и не одобрен, не спонсирован ими.
 > RadonEye — обозначение его правообладателя; используется только для указания совместимости.
 
+> **Not a measuring instrument.** This software and devices built with it are not a verified (legally calibrated) measuring instrument. Readings are for information only and are not grounds for official compliance conclusions.
+>
+> **Не средство измерений.** Это программное обеспечение и устройства на его основе не являются средством измерений, прошедшим поверку. Показания носят справочный характер и не служат основанием для официальных заключений о соответствии нормативам.
+
 > 🇬🇧 English version: [README.en.md](README.en.md)
 
 ![Два прибора RadonEye Plus2 рядом с ESP32-шлюзом с U.FL/IPEX-антенной](images/radoneye-plus2-pair-with-gateway.jpg)
@@ -362,8 +366,8 @@ Switch «Выгружать на Народмон» в прошивке созд
 ```
 
 После ребута, кратковременного отключения питания, safe-mode, factory_reset, OTA —
-switch **всегда** возвращается в OFF. Оператор не получит «сюрприза» включённой
-выгрузки в облако.
+switch **всегда** возвращается в OFF. Выгрузка в облако не включается
+сама.
 
 Select «Способ отправки» предлагает 4 транспорта (см. документацию narodmon.ru):
 - `HTTP GET` — `narodmon.ru/get?ID=<MAC>&RR1=<value>&T1=<value>&H1=<value>`

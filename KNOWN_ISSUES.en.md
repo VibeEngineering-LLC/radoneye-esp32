@@ -3,7 +3,7 @@
 > 🇷🇺 Русская версия: [KNOWN_ISSUES.md](KNOWN_ISSUES.md)
 
 Quick reference: which boards have actually been verified on the
-RadonEye Plus2 gateway, which problems customers hit most often, and
+RadonEye Plus2 gateway, which problems users hit most often, and
 what to do about them. Full BLE-protocol technical knowledge base —
 in [README.en.md](README.en.md) and
 [references/plus2_protocol.md](references/plus2_protocol.md) (Russian).
@@ -180,7 +180,7 @@ you'll hit the same warning and waste time.
 
 - **Date:** 2026-06-17
 - **Severity:** near-OOM, worst case a reboot
-- **Status:** ⚠ **Operator's open decision** — works for now; at the first reboot, roll back
+- **Status:** ⚠ **Open question** — works for now; at the first reboot, roll back
 
 **Symptom.** In the UART/OTA log:
 ```
@@ -195,7 +195,7 @@ ArduinoJSON document overflow → near-OOM.
 
 **Solution in the current firmware (`xiao-esp32-c3/radon_ha_gateway_c3.yaml`).**
 
-On 2026-06-17 the user explicitly allowed `log: true` as an
+On 2026-06-17 `log: true` was kept as an
 exception for debugging convenience. The YAML contains a comment:
 
 ```yaml
@@ -276,9 +276,7 @@ rule:
 ```
 
 ⚠ **Never** change to `RESTORE_DEFAULT_OFF`,
-`RESTORE_INVERTED_DEFAULT_OFF`, or `ALWAYS_ON`. Details — in the ESP32
-project's `CLAUDE.md`, section «Switch «Выгружать на Народмон» —
-restore_mode: ALWAYS_OFF».
+`RESTORE_INVERTED_DEFAULT_OFF`, or `ALWAYS_ON`.
 
 ---
 
