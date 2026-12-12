@@ -42,7 +42,7 @@ python scripts/radon_snapshot.py --watch 24 --interval 3600
 переменную окружения `RADONEYE_MAC`.
 
 **Конкуренция за central:** BLE-устройство держит ровно одного central'а.
-Если к прибору подключено iPhone/Android-приложение FTLAB/Ecosense — наш
+Если к прибору подключено iPhone/Android-приложение RadonEye — наш
 скрипт получит `not connected`. Отключи приложение (BT off на телефоне или
 выход из приложения) перед запуском.
 

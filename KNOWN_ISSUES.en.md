@@ -90,7 +90,7 @@ everything.
 
 **Recovery after an accidental 0x53.**
 
-- Open the FTLAB / Ecosense app on your phone.
+- Open the official RadonEye app on your phone.
 - Connect to the device.
 - Settings → manually set: units = Bq/m³, alarm threshold = 200 (or your value), buzzer = ON.
 - Save & Reboot the device.

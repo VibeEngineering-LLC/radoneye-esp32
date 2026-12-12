@@ -80,7 +80,7 @@ open-source совпадение — это сырьё, не истина. Ва�
 1. Android-телефон, **Developer Options** включены.
 2. **Enable Bluetooth HCI snoop log** в Developer Options. Перезагрузить
    Bluetooth.
-3. Установить официальное приложение **«RadonEye» от Ecosense/FTLAB** из
+3. Установить официальное приложение **«RadonEye»** из
    Google Play (соответствует iOS-приложению FTLAB Connect).
 4. Соединиться с прибором, дать приложению прочитать temp/humidity один-два
    раза.

@@ -18,7 +18,7 @@ even through a reinforced-concrete wall.*
 Ready-to-flash ESPHome firmware that turns a cheap ESP32 board into a
 **24/7 BLE gateway** between a **RadonEye Plus2 (RD200PLUS)** radon detector
 and your home. The detector stops depending on a phone — while the ESP32
-is plugged in, data flows around the clock without the FTLAB/Ecosense
+is plugged in, data flows around the clock without the official RadonEye
 app and without the cloud.
 
 ```
@@ -78,7 +78,7 @@ is in [`KNOWN_ISSUES.en.md`](KNOWN_ISSUES.en.md) §1.
 
 ## What this firmware solves
 
-- The FTLAB/Ecosense app is Android/iOS-only and keeps data on the phone.
+- The official RadonEye app is Android/iOS-only and keeps data on the phone.
 - A community Home Assistant integration exists, but requires HA + a
   separate Bluetooth proxy.
 - This firmware turns an ESP32 into a **standalone 24/7 gateway, no cloud

@@ -447,7 +447,7 @@ Boot loop detected after 3 attempts, entering safe mode
 
 **Causes (in order of likelihood).**
 
-1. **RadonEye is occupied by the phone.** Plus2 is **single-central**: while a session with the FTLAB/Ecosense app is active, the ESP gets a «refuse». Fully close the app (force-stop), wait 30 seconds, click «Reconnect» in the Web UI.
+1. **RadonEye is occupied by the phone.** Plus2 is **single-central**: while a session with the official RadonEye app is active, the ESP gets a «refuse». Fully close the app (force-stop), wait 30 seconds, click «Reconnect» in the Web UI.
 2. **MAC typo.** Open Web UI «BLE scan» → «Run scan 30 s» → compare bytes.
 3. **Device not in the Plus2 family.** This firmware only targets RD200PLUS (`FR:PD…` advertising prefix). RadonEye RD200 V1/V2 is a different protocol. See README → «Which RadonEye models work».
 4. **Distance > 5 m or a wall.** RSSI < −85 dBm — the session drops every few seconds. The BLE group shows the RSSI; below −75 dBm — move the ESP closer, or attach an external U.FL antenna (the U.FL variants of DevKitC).
