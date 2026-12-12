@@ -1,5 +1,11 @@
 # RadonEye Plus2 → ESP32 → Home Assistant / Web UI
 
+> **Unofficial project.** Not affiliated with, endorsed, sponsored or approved by FTLab or Ecosense.
+> RadonEye is a designation of its owner; used here only to identify compatibility.
+>
+> **Неофициальный проект.** Не связан с компаниями FTLab и Ecosense и не одобрен, не спонсирован ими.
+> RadonEye — обозначение его владельца; используется только для указания совместимости.
+
 > 🇷🇺 Русская версия: [README.md](README.md)
 
 ![Two RadonEye Plus2 detectors next to an ESP32 gateway with a U.FL/IPEX antenna](images/radoneye-plus2-pair-with-gateway.jpg)
