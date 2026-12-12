@@ -141,19 +141,19 @@ No specific MTBF figures at publication time.
 
 ---
 
-## v2.0 (2026-06-15) — base DevKitC + live-reverse Plus2 protocol
+## v2.0 (2026-06-15) — base DevKitC + Plus2 protocol from live observation
 
 **What:** baseline `radon_ha_gateway.yaml` for **ESP32-DevKitC v4**
-(WROOM-32), `board: esp32dev`, `framework: arduino`. Full live reverse
-of the BLE protocol of RadonEye Plus2 (RD200PLUS), opcodes `{0x50,
+(WROOM-32), `board: esp32dev`, `framework: arduino`. BLE protocol of
+RadonEye Plus2 (RD200PLUS) described from live observation, opcodes `{0x50,
 0x51, 0x54, 0x56, 0x60, 0x61}` parsed byte by byte. Support for **up
 to 3 devices** simultaneously (`radon1_mac`, `radon2_mac`,
 `radon3_mac`).
 
 **Why:** before this revision we worked with opcode `0x50` through
 blind probing — without understanding the byte layout. The 2026-06-15
-live reverse (direct PC Bluetooth read + HCI-snoop trace of the
-official RadonEye+² Android app) gave precise offsets.
+observation of our own device (direct PC Bluetooth read + HCI-snoop trace of
+its exchange with the official RadonEye+² Android app) gave precise offsets.
 
 **Changes from earlier versions:**
 
@@ -215,7 +215,7 @@ official RadonEye+² Android app) gave precise offsets.
 
 ---
 
-## Reverse-engineering sources
+## Protocol sources
 
 See [references/sources.md](../references/sources.md) and
 [references/plus2_protocol.md](../references/plus2_protocol.md)
@@ -224,4 +224,3 @@ See [references/sources.md](../references/sources.md) and
 - live PC Bluetooth read (Python bleak), 2026-06-15
 - Android HCI-snoop trace of the official RadonEye+² app (FTLAB), 2026-06-15
 - open-source https://github.com/EtoTen/radonreader (RD200 V1)
-- ZheTian Lab / GitHub — RD200 V2 + Plus2 opcodes

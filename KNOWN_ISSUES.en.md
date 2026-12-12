@@ -58,7 +58,7 @@ in [README.en.md](README.en.md) and
 
 ### INC-RADON-UNIT — `0x53` resets the RadonEye config (units + alarm threshold)
 
-- **Date:** 2026-06-07 (recorded during Plus2 protocol reverse engineering)
+- **Date:** 2026-06-07 (recorded while studying the Plus2 protocol)
 - **Severity:** device remains operable, but its settings are reset
 - **Status:** ✅ **Mitigated** by the gateway's opcode whitelist
 
@@ -79,8 +79,8 @@ frame looks like:
 ```
 
 `0x53` is in the whitelist (`{0x10, 0x50, 0x51, 0x53, 0x54, 0x56, 0x60,
-0x61, 0xA4, 0xA6, 0xA8, 0xAF, 0xE8, 0xE9}`) — the device «recognises»
-it. But a bare `0x53` with no byte structure in `[2:7]` zeroes
+0x61, 0xA4, 0xA6, 0xA8, 0xAF, 0xE8, 0xE9}`); this opcode occurs in the
+official app trace. But a bare `0x53` with no byte structure in `[2:7]` zeroes
 everything.
 
 **Solution.**
@@ -119,8 +119,8 @@ range that is NOT in the whitelist** (e.g. `0xA0`, `0xA1`, `0xA2`,
 **Solution.**
 
 - ✅ The gateway firmware's opcode whitelist is **strict** (`{0x10, 0x50, 0x51, 0x53, 0x54, 0x56, 0x60, 0x61, 0xA4, 0xA6, 0xA8, 0xAF, 0xE8, 0xE9}`). Any opcode outside the whitelist is **rejected** by the gateway's lambda parser.
-- The whitelisted opcodes inside `0xA0..0xCF` (`0xA4`, `0xA6`, `0xA8`, `0xAF`) — **confirmed safe** from the official RadonEye app trace.
-- ⚠ If you build your own client — never do `for op in range(0xA0, 0xD0): write(op, 0x00, ...)`. That's a DFU-bricking tool, not reverse engineering.
+- The whitelisted opcodes inside `0xA0..0xCF` (`0xA4`, `0xA6`, `0xA8`, `0xAF`) — documented in the open project [sormy/radoneye](https://github.com/sormy/radoneye/blob/main/KNOWLEDGE_V1.md); they do not occur in the official app trace (2026-06-15) and their safety on Plus2 is not verified.
+- ⚠ If you build your own client — never do `for op in range(0xA0, 0xD0): write(op, 0x00, ...)`. That's a DFU-bricking tool, not a way to study the protocol.
 
 ### INC-PLUS2-SINGLE-CENTRAL — while the phone is connected, the ESP can't connect
 

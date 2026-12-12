@@ -1,10 +1,10 @@
 # RadonEye RD200 — реестр источников протокола (provenance)
 
-Реестр всех внешних источников, использованных при реверсе BLE-протокола
+Реестр всех внешних источников, использованных при изучении BLE-протокола
 RadonEye RD200 / RD200 V2 / RD200PLUS (Plus2). Каждый источник —
 с URL, описанием, лицензией и статусом фиксации в скилле.
 
-Дата последнего обновления реестра: **2026-06-15**.
+Дата последнего обновления реестра: **2026-12-12** (лицензии сверены на GitHub).
 
 ---
 
@@ -13,7 +13,8 @@ RadonEye RD200 / RD200 V2 / RD200PLUS (Plus2). Каждый источник —
 - **URL**: https://github.com/sormy/radoneye
 - **Knowledge V1**: https://github.com/sormy/radoneye/blob/main/KNOWLEDGE_V1.md
 - **Knowledge V2**: https://github.com/sormy/radoneye/blob/main/KNOWLEDGE_V2.md
-- **Что**: наиболее полная reverse-engineering документация протокола V1 и V2,
+- **Лицензия**: MIT (`LICENSE` репозитория).
+- **Что**: наиболее полное из использованных нами описаний протокола V1 и V2,
   с опкодами, frame layouts, отличиями ревизий.
 - **Используется в**: [v1_protocol.md](v1_protocol.md) (источник истины V1),
   [v2_protocol.md](v2_protocol.md) (KNOWLEDGE_V2 → опкод 0x40, frame layout,
@@ -27,7 +28,10 @@ RadonEye RD200 / RD200 V2 / RD200PLUS (Plus2). Каждый источник —
 - **Файлы**: `src/radon_eye.h`, `examples/simple/simple.ino`
 - **Что**: Arduino-библиотека для ESP32, читает RD200 (классический V1) по BLE.
   Происхождение: авторы «wettermann» (Home Assistant форумы) + spikeygg,
-  maintainer romkey. Лицензия — public domain.
+  maintainer romkey.
+- **Лицензия**: файла `LICENSE` нет. По `README.md`, romkey передаёт в общественное
+  достояние только свои изменения; у исходного кода spikeygg/«wettermann»
+  уведомления об авторских правах нет.
 - **Подтверждает**: service `1523`, write `1524`, notify `1525`, опкод `0x50`,
   float32 LE offsets 2/6/10 (current/day/month) + uint16 LE offsets 14/16
   (pulse/pulse10). Совпадает byte-в-byte с нашим `scripts/radon_snapshot.py`.
@@ -40,7 +44,7 @@ RadonEye RD200 / RD200 V2 / RD200PLUS (Plus2). Каждый источник —
 - **URL**: https://github.com/jdeath/rd200v2
 - **Файлы**: `radon_RD200_V2.py`, `custom_components/rd200_ble/` (`parser.py`,
   `const.py`, `config_flow.py`, `manifest.json`)
-- **Лицензия**: MIT.
+- **Лицензия**: MIT (`LICENSE.txt` репозитория).
 - **Что**: HACS-интеграция для RD200 **V2**. Ключевое отличие формата: в V2
   `current/day/month` это **uint16 LE сразу в Bq/m³** (offsets 2/4/6), а НЕ
   float32 LE pCi/L как в V1. Опкод `0x40` отдаёт peak (`data[51:53]` uint16 LE
@@ -57,6 +61,7 @@ RadonEye RD200 / RD200 V2 / RD200PLUS (Plus2). Каждый источник —
 ## 4. sormy/radoneye-reader
 
 - **URL**: https://github.com/sormy/radoneye-reader
+- **Лицензия**: MIT (`LICENSE` репозитория).
 - **Что**: Python CLI-toolset того же автора (sormy) — фактически предшественник/
   набор утилит того же семейства, что и `sormy/radoneye`. MIT, на базе `bleak`.
   Тестирован на **RD200N** (производство 2022/Q2). Утилиты:
@@ -96,7 +101,7 @@ RadonEye RD200 / RD200 V2 / RD200PLUS (Plus2). Каждый источник —
 - **URL**: https://github.com/EtoTen/radonreader
 - **Файлы**: `radon_reader.py` (CLI v0.4.0 + MQTT/HA/EmonCMS publish),
   `radon_reader_by_handle.py` (детектор устройства + reader по **handle**, не UUID).
-- **Лицензия**: не указана явно (public-style); на базе `bluepy` (Linux/BlueZ).
+- **Лицензия**: GPL-3.0 (`LICENSE` репозитория); на базе `bluepy` (Linux/BlueZ).
 - **Что**: предшественник семейства radonreader (вдохновил `sormy/radoneye-reader`,
   см. #4). Ключевая ценность — **детекция поколения по префиксу adv-имени** и
   **запись опкода по сырому handle**, а не по UUID:

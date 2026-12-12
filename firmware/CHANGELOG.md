@@ -141,18 +141,18 @@ v0.9.0-c3).
 
 ---
 
-## v2.0 (2026-06-15) — base DevKitC + live-reverse Plus2 protocol
+## v2.0 (2026-06-15) — base DevKitC + протокол Plus2 по живым наблюдениям
 
 **Что:** baseline `radon_ha_gateway.yaml` под **ESP32-DevKitC v4** (WROOM-32),
-`board: esp32dev`, `framework: arduino`. Полный live-реверс BLE-протокола
-RadonEye Plus2 (RD200PLUS), опкоды `{0x50, 0x51, 0x54, 0x56, 0x60, 0x61}`
+`board: esp32dev`, `framework: arduino`. BLE-протокол
+RadonEye Plus2 (RD200PLUS) описан по живым наблюдениям, опкоды `{0x50, 0x51, 0x54, 0x56, 0x60, 0x61}`
 разобраны байт-в-байт. Поддержка до **3 приборов** одновременно (`radon1_mac`,
 `radon2_mac`, `radon3_mac`).
 
 **Почему:** до этой ревизии работали с опкодом `0x50` через blind probe — без
-понимания структуры байт. Live-реверс 2026-06-15 (прямое чтение через
-Bluetooth ПК + HCI-snoop трасса официального приложения RadonEye+² для
-Android) дал точные смещения.
+понимания структуры байт. Наблюдение за своим прибором 2026-06-15 (прямое чтение через
+Bluetooth ПК + HCI-snoop трасса его обмена с официальным приложением RadonEye+² для
+Android) дало точные смещения.
 
 **Изменения от ранних версий:**
 
@@ -214,7 +214,7 @@ Android) дал точные смещения.
 
 ---
 
-## Источники реверса
+## Источники по протоколу
 
 См. [references/sources.md](../references/sources.md) и
 [references/plus2_protocol.md](../references/plus2_protocol.md). Основные:
@@ -222,4 +222,3 @@ Android) дал точные смещения.
 - live-чтение через Bluetooth ПК (Python bleak), 2026-06-15
 - Android HCI-snoop трасса официального приложения RadonEye+² (FTLAB), 2026-06-15
 - открытый код https://github.com/EtoTen/radonreader (RD200 V1)
-- ZheTian Lab / GitHub — RD200 V2 + Plus2 опкоды

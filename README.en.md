@@ -35,7 +35,7 @@ Skill documentation:
 - [`INSTALL.en.md`](INSTALL.en.md) — step-by-step install + 12 troubleshooting cases
 - [`KNOWN_ISSUES.en.md`](KNOWN_ISSUES.en.md) — board compatibility matrix + incident registry
 - [`firmware/CHANGELOG.en.md`](firmware/CHANGELOG.en.md) — firmware version history
-- [`references/plus2_protocol.md`](references/plus2_protocol.md) — full BT protocol reverse-engineering (Russian)
+- [`references/plus2_protocol.md`](references/plus2_protocol.md) — full BT protocol description (Russian)
 
 ---
 
@@ -173,9 +173,9 @@ See [`INSTALL.en.md`](INSTALL.en.md) §11 (12 troubleshooting cases) and
 
 ## Full RadonEye Plus2 BLE protocol
 
-> All numbers below are the result of **live reverse-engineering 2026-06-15**
-> (direct read via PC Bluetooth + HCI-snoop trace of the official RadonEye+²
-> Android app). Raw frames and details — in
+> The numbers below come from **observing our own device** (first on
+> 2026-06-15: direct reads via PC Bluetooth + HCI-snoop trace of its exchange
+> with the official RadonEye+² Android app). Raw frames and details — in
 > [`references/plus2_protocol.md`](references/plus2_protocol.md) (Russian).
 
 ### Device identification on the air
@@ -429,14 +429,14 @@ radoneye-esp32/
 │   └── esp32-classic/
 │       └── radon_ha_gateway.yaml        ← baseline (v2.0, ESP32-DevKitC v4)
 ├── references/
-│   ├── plus2_protocol.md                ← full BT reverse-engineering (Russian, live + btsnoop)
+│   ├── plus2_protocol.md                ← full BT protocol description (Russian, live + btsnoop)
 │   ├── frame_layouts.md                 ← byte-by-byte for 0x50/0x51 (RD200 classic)
 │   ├── known_devices.md                 ← which RadonEye models work
 │   ├── v1_protocol.md                   ← V1 protocol (RD200 classic, opcodes + UUID)
 │   ├── v2_protocol.md                   ← V2 protocol (RD200 ≥2022)
 │   ├── temp_humidity_research.md        ← attempts to locate T/H in live frames
 │   ├── python_v1_client.md              ← minimal bleak client
-│   └── sources.md                       ← reverse-engineering sources
+│   └── sources.md                       ← protocol sources
 └── scripts/                             ← bleak helpers for RE sessions (plus2_*.py)
 ```
 

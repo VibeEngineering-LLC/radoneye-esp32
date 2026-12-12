@@ -538,4 +538,4 @@ PYTHONIOENCODING=utf-8 PYTHONUTF8=1 esphome compile xiao-esp32-c3/radon_ha_gatew
 - [SKILL.md](SKILL.md) — полная база знаний для разработчика прошивки.
 - [KNOWN_ISSUES.md](KNOWN_ISSUES.md) — матрица совместимости плат и инциденты.
 - [firmware/CHANGELOG.md](firmware/CHANGELOG.md) — история версий прошивки.
-- [references/plus2_protocol.md](references/plus2_protocol.md) — реверс BLE-протокола.
+- [references/plus2_protocol.md](references/plus2_protocol.md) — описание BLE-протокола.

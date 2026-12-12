@@ -549,4 +549,4 @@ results (neighbour's RadonEye).
 - [SKILL.md](SKILL.md) — full firmware-developer knowledge base (Russian).
 - [KNOWN_ISSUES.en.md](KNOWN_ISSUES.en.md) — board compatibility matrix and incidents.
 - [firmware/CHANGELOG.en.md](firmware/CHANGELOG.en.md) — firmware version history.
-- [references/plus2_protocol.md](references/plus2_protocol.md) — BLE protocol reverse-engineering (Russian).
+- [references/plus2_protocol.md](references/plus2_protocol.md) — BLE protocol description (Russian).
